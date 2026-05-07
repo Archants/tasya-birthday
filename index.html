@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tasya! 🎀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#FF85A1;--lpink:#FFD6E0;--lavender:#C9B1FF;--llav:#EDE0FF;--mint:#B5EAD7;--yellow:#FFDAC1;--bg:#FFF5F8;--white:#fff}
+body{font-family:'Nunito',sans-serif;background:var(--bg);overflow-x:hidden;color:#5a3a4a}
+/* CONFETTI */
+.confetti-box{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.c{position:absolute;width:10px;height:10px;opacity:0;animation:fall linear forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(-20px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+/* NAV */
+nav{display:flex;justify-content:center;padding:1.2rem;gap:2rem;background:var(--white);box-shadow:0 2px 12px rgba(255,133,161,.15);position:sticky;top:0;z-index:100}
+nav a{text-decoration:none;color:var(--pink);font-weight:700;font-size:.95rem;transition:.2s}
+nav a:hover{color:#b85c7a}
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#fff5f8 0%,#ede0ff 100%)}
+.balloon-wrap{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.balloon{position:absolute;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(-5deg);opacity:.7}100%{transform:translateY(-120vh) rotate(5deg);opacity:0}}
+.hero-title{font-family:'Pacifico',cursive;font-size:clamp(2.4rem,7vw,5rem);color:var(--pink);text-shadow:3px 3px 0 #FFD6E0;line-height:1.2;margin-bottom:.5rem;animation:popIn .8s cubic-bezier(.36,1.8,.6,1) both}
+.hero-sub{font-size:clamp(1.1rem,3vw,1.5rem);color:#b06080;font-weight:600;margin-bottom:1rem;animation:popIn .8s .2s cubic-bezier(.36,1.8,.6,1) both}
+.hero-emoji{font-size:3rem;animation:bounce 1.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+.sparkle{display:inline-block;animation:spin 2s linear infinite;font-size:1.5rem}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+/* GIFT */
+#gift{padding:5rem 2rem;text-align:center;background:var(--white)}
+.section-title{font-family:'Pacifico',cursive;font-size:2rem;color:var(--pink);margin-bottom:.5rem}
+.section-sub{color:#b06080;margin-bottom:2.5rem;font-size:1rem}
+.gift-wrap{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.gift-box{width:140px;height:140px;cursor:pointer;transition:.2s;filter:drop-shadow(0 4px 12px rgba(255,133,161,.3))}
+.gift-box:hover{transform:scale(1.08)}
+.gift-msg{max-width:520px;background:linear-gradient(135deg,var(--llav),var(--lpink));border-radius:24px;padding:2rem 2.5rem;font-size:1.15rem;line-height:1.8;font-weight:600;color:#7a3a5a;display:none;animation:fadeUp .5s ease both;position:relative}
+.gift-msg::before{content:'💌';font-size:2rem;position:absolute;top:-20px;left:50%;transform:translateX(-50%)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.gift-hint{font-size:.9rem;color:#c090a8;margin-top:.5rem;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+/* REASONS */
+#reasons{padding:5rem 2rem;background:linear-gradient(160deg,var(--lpink),var(--llav))}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;max-width:900px;margin:0 auto}
+.reason-card{background:var(--white);border-radius:20px;padding:1.5rem;text-align:center;transition:.3s;box-shadow:0 4px 16px rgba(200,100,150,.1);cursor:default}
+.reason-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 8px 24px rgba(200,100,150,.2)}
+.card-emoji{font-size:2.4rem;margin-bottom:.8rem}
+.card-title{font-weight:800;font-size:1.05rem;color:var(--pink);margin-bottom:.4rem}
+.card-desc{font-size:.9rem;color:#9a6070;line-height:1.6}
+/* GALLERY */
+#gallery{padding:5rem 2rem;text-align:center;background:var(--white)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:800px;margin:0 auto}
+.photo-slot{aspect-ratio:1;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.9rem;color:#c090a8;font-weight:600;gap:.5rem;border:2.5px dashed var(--lpink);background:var(--bg);transition:.2s}
+.photo-slot:hover{border-color:var(--pink);color:var(--pink);transform:scale(1.03)}
+.photo-slot .slot-icon{font-size:2rem}
+/* CLOSING */
+#closing{padding:6rem 2rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--llav),#fff5f8)}
+.hearts-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.heart-float{position:absolute;animation:floatHeart ease-in-out infinite}
+@keyframes floatHeart{0%{transform:translateY(0) scale(1);opacity:.8}50%{transform:translateY(-30px) scale(1.1);opacity:1}100%{transform:translateY(0) scale(1);opacity:.8}}
+.closing-msg{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.closing-title{font-family:'Pacifico',cursive;font-size:2.5rem;color:var(--pink);margin-bottom:1rem;text-shadow:2px 2px 0 var(--lpink)}
+.closing-text{font-size:1.15rem;line-height:1.9;color:#7a3a5a;font-weight:600;background:rgba(255,255,255,.7);border-radius:20px;padding:2rem;backdrop-filter:blur(4px)}
+.from-tag{display:inline-block;margin-top:1.5rem;background:var(--pink);color:white;padding:.6rem 2rem;border-radius:50px;font-size:1rem;font-weight:700;letter-spacing:.5px}
+/* FOOTER */
+footer{text-align:center;padding:1.5rem;background:var(--white);font-size:.85rem;color:#c090a8}
+</style>
+</head>
+<body>
+
+<div class="confetti-box" id="confettiBox"></div>
+
+<div class="balloon-wrap" id="balloonWrap"></div>
+
+<nav>
+  <a href="#hero">🏠 Home</a>
+  <a href="#gift">🎁 Pesan</a>
+  <a href="#reasons">💖 Tentang Tasya</a>
+  <a href="#gallery">📸 Kenangan</a>
+  <a href="#closing">💌 Penutup</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-emoji">🎂</div>
+  <h1 class="hero-title">Happy Birthday,<br>Tasya Clara! 🎀</h1>
+  <p class="hero-sub">✨ Hari yang paling spesial untuk orang yang paling spesial ✨</p>
+  <p style="color:#b06080;font-size:1rem;margin-top:.5rem">
+    <span class="sparkle">🌸</span>
+    Semoga harimu seindah senyummu
+    <span class="sparkle" style="animation-delay:.5s">🌸</span>
+  </p>
+</section>
+
+<!-- GIFT -->
+<section id="gift">
+  <h2 class="section-title">Ada Pesan Untukmu 🎁</h2>
+  <p class="section-sub">Klik kotak hadiahnya, Tasya! 👇</p>
+  <div class="gift-wrap">
+    <svg class="gift-box" id="giftBox" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="50" width="100" height="60" rx="8" fill="#FFB3C6"/>
+      <rect x="10" y="40" width="100" height="18" rx="6" fill="#FF85A1"/>
+      <rect x="52" y="40" width="16" height="70" fill="#FF4D79" opacity=".7"/>
+      <ellipse cx="60" cy="40" rx="20" ry="10" fill="#FF4D79" opacity=".5"/>
+      <ellipse cx="60" cy="40" rx="12" ry="6" fill="#FF4D79" opacity=".6"/>
+      <circle cx="60" cy="40" r="5" fill="#FF85A1"/>
+      <text x="60" y="90" text-anchor="middle" font-size="28">🎀</text>
+    </svg>
+    <p class="gift-hint">👆 Klik untuk buka hadiah!</p>
+    <div class="gift-msg" id="giftMsg">
+      Tasya Clara Tarigan yang cantik dan luar biasa ✨<br><br>
+      Di hari ulang tahunmu yang spesial ini, aku ingin kamu tahu bahwa keberadaanmu membuat hidupku jauh lebih berwarna dan bermakna. Kamu adalah seseorang yang membawa kebahagiaan ke mana pun kamu pergi. 🌸<br><br>
+      Semoga di usia baru ini, semua impianmu terwujud, setiap doamu dikabulkan, dan kamu selalu dikelilingi oleh orang-orang yang mencintaimu. 💕<br><br>
+      Selamat ulang tahun, sayang! 🎂🎉
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+  <h2 class="section-title" style="text-align:center">Hal-Hal Tentang Tasya 💖</h2>
+  <p class="section-sub" style="text-align:center;margin-bottom:2rem">Yang membuatmu begitu spesial ✨</p>
+  <div class="cards-grid">
+    <div class="reason-card">
+      <div class="card-emoji">😄</div>
+      <div class="card-title">Senyummu</div>
+      <div class="card-desc">Senyummu bisa mencerahkan hari yang paling gelap sekalipun 🌟</div>
+    </div>
+    <div class="reason-card">
+      <div class="card-emoji">💪</div>
+      <div class="card-title">Semangatnya</div>
+      <div class="card-desc">Kamu selalu berusaha keras dan pantang menyerah dalam segala hal 🔥</div>
+    </div>
+    <div class="reason-card">
+      <div class="card-emoji">🧡</div>
+      <div class="card-title">Kebaikannya</div>
+      <div class="card-desc">Hatimu selalu terbuka untuk orang-orang di sekitarmu 💕</div>
+    </div>
+    <div class="reason-card">
+      <div class="card-emoji">🌸</div>
+      <div class="card-title">Kecantikannya</div>
+      <div class="card-desc">Cantik luar dan dalam, itulah kamu Tasya! ✨</div>
+    </div>
+    <div class="reason-card">
+      <div class="card-emoji">😂</div>
+      <div class="card-title">Tawa Lucunya</div>
+      <div class="card-desc">Tawamu selalu bikin suasana jadi lebih ceria dan hangat 🌈</div>
+    </div>
+    <div class="reason-card">
+      <div class="card-emoji">🌟</div>
+      <div class="card-title">Semuanya!</div>
+      <div class="card-desc">Kamu adalah versi terbaik dari dirimu sendiri, dan itu sangat berharga 💎</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="section-title">Kenangan Kita 📸</h2>
+  <p class="section-sub">Momen-momen indah bersamamu</p>
+  <div class="photo-grid">
+    <div class="photo-slot"><span class="slot-icon">📷</span>Foto 1</div>
+    <div class="photo-slot"><span class="slot-icon">📷</span>Foto 2</div>
+    <div class="photo-slot"><span class="slot-icon">📷</span>Foto 3</div>
+    <div class="photo-slot"><span class="slot-icon">📷</span>Foto 4</div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.85rem;color:#c090a8">✏️ <em>Tambahkan foto favoritmu di sini!</em></p>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="hearts-bg" id="heartsContainer"></div>
+  <div class="closing-msg">
+    <h2 class="closing-title">With All My Love 💕</h2>
+    <div class="closing-text">
+      Tasya Clara, terima kasih sudah menjadi bagian dari hidupku. 
+      Setiap hari bersamamu adalah anugerah yang aku syukuri. 
+      Semoga ulang tahunmu hari ini menjadi awal dari bab baru yang lebih indah, 
+      penuh tawa, cinta, dan segala hal baik yang kamu layak dapatkan. 🌸🎀
+    </div>
+    <div class="from-tag">💌 From: Someone Who Loves You 💌</div>
+  </div>
+</section>
+
+<footer>Made with 💖 especially for Tasya Clara Tarigan 🎀 | Happy Birthday! 🎉</footer>
+
+<script>
+const colors=['#FF85A1','#C9B1FF','#FFD6E0','#B5EAD7','#FFDAC1','#FF4D79','#A29BFE','#fd79a8'];
+function makeConfetti(){
+  const box=document.getElementById('confettiBox');
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='c';
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    const size=6+Math.random()*10;
+    el.style.cssText=`left:${Math.random()*100}%;top:-20px;width:${size}px;height:${size}px;background:${c};border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s`;
+    box.appendChild(el);
+  }
+}
+function makeBalloons(){
+  const wrap=document.getElementById('balloonWrap');
+  const balloonEmojis=['🎈','🎀','🎊','🎉','🌸','💕'];
+  for(let i=0;i<8;i++){
+    const el=document.createElement('div');
+    el.style.cssText=`position:absolute;font-size:${2+Math.random()*2}rem;left:${Math.random()*90}%;bottom:-10%;animation:floatUp ${8+Math.random()*8}s ${Math.random()*6}s linear infinite;pointer-events:none`;
+    el.textContent=balloonEmojis[Math.floor(Math.random()*balloonEmojis.length)];
+    wrap.appendChild(el);
+  }
+}
+function makeHearts(){
+  const c=document.getElementById('heartsContainer');
+  const h=['💕','💖','💗','🌸','✨','💝'];
+  for(let i=0;i<12;i++){
+    const el=document.createElement('div');
+    el.className='heart-float';
+    el.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*90}%;font-size:${1+Math.random()*1.5}rem;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*4}s`;
+    el.textContent=h[Math.floor(Math.random()*h.length)];
+    c.appendChild(el);
+  }
+}
+// Gift box click
+const giftBox=document.getElementById('giftBox');
+const giftMsg=document.getElementById('giftMsg');
+let opened=false;
+giftBox.addEventListener('click',()=>{
+  if(!opened){
+    opened=true;
+    giftMsg.style.display='block';
+    giftBox.style.animation='popIn .5s ease both';
+    document.querySelector('.gift-hint').textContent='💌 Pesan sudah terbuka! 🎉';
+    // mini confetti burst
+    const box=document.getElementById('confettiBox');
+    for(let i=0;i<30;i++){
+      const el=document.createElement('div');
+      el.className='c';
+      const c=colors[Math.floor(Math.random()*colors.length)];
+      el.style.cssText=`left:${30+Math.random()*40}%;top:30%;width:8px;height:8px;background:${c};border-radius:50%;animation-duration:${1+Math.random()*1.5}s;animation-delay:${Math.random()*.3}s`;
+      box.appendChild(el);
+      setTimeout(()=>el.remove(),3000);
+    }
+  }
+});
+makeConfetti();
+makeBalloons();
+makeHearts();
+</script>
+</body>
+</html>
